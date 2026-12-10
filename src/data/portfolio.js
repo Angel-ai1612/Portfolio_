@@ -3,7 +3,7 @@ export const profile = {
   initials: "MAR",
   title: "Software Engineer",
   bio:
-    "I build web applications, backend APIs, and systems that use machine learning. My projects include compliance reporting, sports media verification, and civic tools.",
+    "I work across web interfaces, backend APIs, and applied machine learning. My projects include a compliance reporting pipeline, a sports media verification platform, and a civic tool built around verified election rules.",
   email: "abdulrahman161206@gmail.com",
   linkedin: "https://www.linkedin.com/in/mohammed-abdul-rahman-958527329/",
   github: "https://github.com/Angel-ai1612",
@@ -73,7 +73,7 @@ export const projects = [
       "ML system identifying students at risk of poor attendance using historical patterns, academic performance, and behavioral indicators.",
     tech: ["Python 3.11+", "scikit-learn", "Pandas", "NumPy", "Jupyter"],
     github: "https://github.com/Angel-ai1612/attendance-risk-analyzer.git",
-    signal: "Student risk intelligence",
+    signal: "Attendance prediction",
     gradient: "from-cyan-200/80 via-white/65 to-lavender/70",
   },
   {
@@ -82,7 +82,7 @@ export const projects = [
       "Deterministic-first civic tech with Logic Sandwich architecture, zero AI-generated facts, and verified election rule packs.",
     tech: ["TypeScript", "JavaScript", "CSS", "HTML"],
     github: "https://github.com/Angel-ai1612/EPA.git",
-    signal: "Verified civic logic",
+    signal: "Civic information",
     gradient: "from-sage/90 via-white/70 to-cyan-100/80",
   },
   {
@@ -92,7 +92,7 @@ export const projects = [
     tech: ["React + Vite", "Node + Express", "Supabase", "Redis", "Gemini"],
     github: "https://github.com/Angel-ai1612/gdgc-solutions.git",
     live: "https://spoproof.vercel.app",
-    signal: "Media verification in seconds",
+    signal: "Sports media verification",
     gradient: "from-amber/40 via-white/75 to-cyan-100/80",
   },
   {
@@ -101,7 +101,7 @@ export const projects = [
       "Smart expense prediction app for real-time tracking, overspending risk, budget recommendations, and educational ML forecasting.",
     tech: ["Flutter", "React Native", "TypeScript", "Firebase", "Python ML"],
     github: "https://github.com/Angel-ai1612/budget-tracker.git",
-    signal: "End-of-month expense prediction",
+    signal: "Expense forecasting",
     gradient: "from-lavender/90 via-white/70 to-sage/80",
     status: "Academic mini project, educational use",
   },

@@ -5,7 +5,7 @@ export function Experience() {
   return (
     <section className="section-shell content-section" id="experience">
       <SectionHeader title="Experience" />
-      <ol className="timeline">
+      <ol className="timeline" role="list">
         {experience.map((item) => (
           <li key={item.role} className="timeline-entry">
             <div>

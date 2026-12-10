@@ -6,12 +6,15 @@ import { Skills } from "./sections/Skills";
 
 export default function App() {
   return (
-    <main>
+    <>
+      <a className="skip-link" href="#portfolio-name">Skip to content</a>
       <Hero />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Contact />
-    </main>
+      <main>
+        <Projects />
+        <Skills />
+        <Experience />
+        <Contact />
+      </main>
+    </>
   );
 }

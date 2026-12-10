@@ -15,8 +15,8 @@ export function Hero() {
   }
 
   return (
-    <section className="hero section-shell" id="home" aria-labelledby="portfolio-name">
-      <nav className="top-nav" aria-label="Primary navigation" onKeyDown={handleNavKeyDown}>
+    <header className="hero" id="home">
+      <nav className="top-nav section-shell" aria-label="Primary navigation" onKeyDown={handleNavKeyDown}>
         <a href="#home" className="brand-mark" aria-label={profile.name} onClick={() => setMenuOpen(false)}>
           <span className="registration-mark" aria-hidden="true" />
           {profile.initials}
@@ -33,22 +33,31 @@ export function Hero() {
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         <div className="nav-links" id="portfolio-navigation" data-open={menuOpen}>
-          <a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
           <a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
+          <a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
           <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </div>
       </nav>
 
-      <div className="hero-copy">
-        <h1 id="portfolio-name">{profile.name}</h1>
-        <p className="title-line">{profile.title}</p>
-        <p className="hero-bio">{profile.bio}</p>
-        <div className="hero-actions">
-          <ActionLink href="#projects" icon={ArrowDown}>View projects</ActionLink>
-          <ActionLink href={profile.github} icon={Github} variant="secondary">GitHub</ActionLink>
+      <div className="hero-copy section-shell">
+        <h1 id="portfolio-name" tabIndex={-1}>{profile.name}</h1>
+        <div className="hero-description">
+          <div>
+            <p className="title-line">{profile.title}</p>
+            <p className="hero-bio">{profile.bio}</p>
+            <div className="hero-actions">
+              <ActionLink href="#projects" icon={ArrowDown}>View projects</ActionLink>
+              <ActionLink href={profile.github} icon={Github} variant="secondary">GitHub</ActionLink>
+            </div>
+          </div>
+          <dl className="hero-focus" aria-label="Engineering focus">
+            <div><dt>Web applications</dt><dd>React, Next.js</dd></div>
+            <div><dt>Backend engineering</dt><dd>FastAPI, PostgreSQL</dd></div>
+            <div><dt>Applied AI/ML</dt><dd>RAG, classifiers, evaluation</dd></div>
+          </dl>
         </div>
       </div>
-    </section>
+    </header>
   );
 }
