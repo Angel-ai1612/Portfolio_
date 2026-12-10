@@ -11,28 +11,28 @@ export const profile = {
 
 export const skills = [
   {
-    label: "Frontend",
-    value: 88,
-    detail: "React, Next.js, Tailwind CSS, Vite",
-    tint: "cyan",
+    label: "Languages",
+    detail: "Python, TypeScript, JavaScript",
   },
   {
-    label: "Backend",
-    value: 84,
-    detail: "FastAPI, Node.js, PostgreSQL, Redis",
-    tint: "amber",
+    label: "Web & mobile",
+    detail: "React, Next.js, Vite, Tailwind CSS, React Native",
   },
   {
-    label: "AI/ML",
-    value: 87,
-    detail: "LLM systems, RAG, classifiers, evaluation",
-    tint: "lavender",
+    label: "Backend & APIs",
+    detail: "FastAPI, Node.js, Express, background jobs with Celery",
   },
   {
-    label: "DevOps",
-    value: 76,
-    detail: "Docker, AWS ECS, CI/CD, Terraform",
-    tint: "sage",
+    label: "Databases & search",
+    detail: "PostgreSQL, SQLite, Supabase, Redis, Qdrant, Pinecone",
+  },
+  {
+    label: "Applied AI & ML",
+    detail: "Classification with scikit-learn, document text extraction with RapidOCR, retrieval-augmented generation, model evaluation",
+  },
+  {
+    label: "Automation & deployment",
+    detail: "Web crawling with Playwright and Scrapy, Docker, AWS ECS, GitHub Actions",
   },
 ];
 
