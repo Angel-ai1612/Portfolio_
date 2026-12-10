@@ -60,11 +60,35 @@ export const projects = [
     gradient: "from-cyan-200/85 via-white/75 to-amber/35",
     status: "MVP complete · 93% classification accuracy",
     highlights: [
-      "Built automated Playwright and Scrapy crawling to detect chatbots, biometric systems, recommendation engines, and emotion-recognition flows.",
-      "Designed a dual-LLM engine with GPT-4o-mini, Claude Haiku, and a deterministic Articles 5, 6, and 50 fallback for grounded risk classification.",
-      "Added Pinecone semantic retrieval over regulation text and case law to reduce hallucinations in compliance reasoning.",
-      "Engineered Celery and Redis parallel scanning with retries, progress tracking, rate limiting, Docker services, AWS ECS Fargate deployment, and GitHub Actions CI/CD.",
-      "Generated PDF gap reports with severity-tiered remediation suggestions and copy-paste code snippets for SMB and mid-market teams.",
+      "Scans websites in the background for features such as chatbots and recommendation tools.",
+      "Uses EU AI Act rules to classify findings and show which requirements apply.",
+      "Creates a report that explains what to fix first and suggests changes.",
+    ],
+  },
+  {
+    name: "RECORDLINE",
+    summary:
+      "A local tool for reviewing documents, spotting conflicting information, and asking questions with links back to the source.",
+    tech: ["TypeScript", "Vite", "FastAPI", "SQLite", "RapidOCR"],
+    github: "https://github.com/Angel-ai1612/RecordLine",
+    signal: "Document review",
+    highlights: [
+      "Reads text from documents and scans so users can search across files.",
+      "Connects related documents, flags conflicting information, and builds a timeline from dated events.",
+      "Links answers to the original passages so users can check the evidence themselves.",
+    ],
+  },
+  {
+    name: "Node-Agent",
+    summary:
+      "A workspace that turns freelance conversations and notes into client records, project tasks, and possible invoice items.",
+    tech: ["Next.js", "FastAPI", "Supabase", "Qdrant"],
+    github: "https://github.com/Angel-ai1612/Node-Agent",
+    signal: "Freelance operations",
+    highlights: [
+      "Pulls client names, projects, and deliverables out of unstructured messages.",
+      "Identifies possible invoice items for review before billing.",
+      "Shows active projects and overdue invoices in one dashboard.",
     ],
   },
   {
@@ -75,6 +99,11 @@ export const projects = [
     github: "https://github.com/Angel-ai1612/attendance-risk-analyzer.git",
     signal: "Attendance prediction",
     gradient: "from-cyan-200/80 via-white/65 to-lavender/70",
+    highlights: [
+      "Uses simulated student records to find patterns such as repeated absences and changes in attendance.",
+      "Combines several models to group students by their estimated attendance risk.",
+      "Shows what contributed to a flag and suggests ways to follow up.",
+    ],
   },
   {
     name: "Election Path Assistant",
@@ -84,6 +113,11 @@ export const projects = [
     github: "https://github.com/Angel-ai1612/EPA.git",
     signal: "Civic information",
     gradient: "from-sage/90 via-white/70 to-cyan-100/80",
+    highlights: [
+      "Uses AI to understand the question, then looks up election facts in verified rule packs.",
+      "Returns voting steps and deadlines from those rules.",
+      "Keeps the rule-based answers available when AI features are turned off.",
+    ],
   },
   {
     name: "SpoProof",
@@ -94,6 +128,11 @@ export const projects = [
     live: "https://spoproof.vercel.app",
     signal: "Sports media verification",
     gradient: "from-amber/40 via-white/75 to-cyan-100/80",
+    highlights: [
+      "Checks where an image came from and compares claims with trusted sports coverage.",
+      "Examines video frames for signs of editing or manipulation.",
+      "Shows which checks influenced the result so users can review the evidence.",
+    ],
   },
   {
     name: "Budget Tracker",
@@ -104,6 +143,11 @@ export const projects = [
     signal: "Expense forecasting",
     gradient: "from-lavender/90 via-white/70 to-sage/80",
     status: "Academic mini project, educational use",
+    highlights: [
+      "Groups expenses by category and updates the charts when spending changes.",
+      "Uses past spending to estimate how much a user may spend by month-end.",
+      "Shows a warning when the estimate is higher than the monthly budget.",
+    ],
   },
 ];
 

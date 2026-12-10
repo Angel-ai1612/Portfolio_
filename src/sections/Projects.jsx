@@ -37,7 +37,9 @@ export function Projects() {
               </div>
               {project.highlights && (
                 <details className="project-details">
-                  <summary>Engineering details <ChevronDown aria-hidden="true" /></summary>
+                  <summary aria-label={`Engineering details for ${project.name}`}>
+                    Engineering details <ChevronDown aria-hidden="true" />
+                  </summary>
                   <ul>
                     {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                   </ul>
