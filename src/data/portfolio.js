@@ -1,9 +1,9 @@
 export const profile = {
   name: "Mohammed Abdul Rahman",
   initials: "MAR",
-  title: "AI/ML Engineer | AI System Builder | AI Product Developer",
+  title: "Software Engineer",
   bio:
-    "I design and build high-impact digital experiences powered by modern web technologies and AI. My work blends performance, interaction, and intelligent systems to create products that don't just work - they stand out.",
+    "I build web applications, backend APIs, and systems that use machine learning. My projects include compliance reporting, sports media verification, and civic tools.",
   email: "abdulrahman161206@gmail.com",
   linkedin: "https://www.linkedin.com/in/mohammed-abdul-rahman-958527329/",
   github: "https://github.com/Angel-ai1612",
@@ -58,7 +58,7 @@ export const projects = [
     github: "https://github.com/Angel-ai1612/ReguScan",
     signal: "EU AI Act risk scanner",
     gradient: "from-cyan-200/85 via-white/75 to-amber/35",
-    status: "MVP complete - 93% classification accuracy",
+    status: "MVP complete · 93% classification accuracy",
     highlights: [
       "Built automated Playwright and Scrapy crawling to detect chatbots, biometric systems, recommendation engines, and emotion-recognition flows.",
       "Designed a dual-LLM engine with GPT-4o-mini, Claude Haiku, and a deterministic Articles 5, 6, and 50 fallback for grounded risk classification.",
@@ -110,8 +110,8 @@ export const projects = [
 export const experience = [
   {
     role: "Google Build with AI Program",
-    meta: "Google Developer Groups - 2024, active",
-    body: "Building practical AI product instincts through fast experimentation, applied tooling, and community-led delivery.",
+    meta: "Google Developer Groups · 2024 · Active",
+    body: "Experimenting with AI tools and building projects with the Google Developer Groups community.",
   },
   {
     role: "Virtual Prompt War",
@@ -121,7 +121,7 @@ export const experience = [
   {
     role: "Open Source Contributor",
     meta: "GitHub contributions",
-    body: "Shipping small but useful repository improvements, including typo fixes and contribution hygiene.",
+    body: "Making small improvements to open-source repositories, including typo fixes.",
   },
 ];
 

@@ -1,34 +1,20 @@
-import { Github, Linkedin, Mail, Send } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "../data/portfolio";
-import { AmbientVideo } from "../components/AmbientVideo";
-import { GlassCard } from "../components/GlassCard";
-import { MagneticButton } from "../components/MagneticButton";
+import { ActionLink } from "../components/ActionLink";
+import { SectionHeader } from "../components/SectionHeader";
 
 export function Contact() {
   return (
-    <section className="section-shell contact-section" id="contact">
-      <AmbientVideo variant="contact" className="contact-video" />
-      <GlassCard className="contact-card">
-        <span className="eyebrow">
-          <Send size={16} /> Recruiter-ready
-        </span>
-        <h2>Let’s build the next intelligent product experience.</h2>
-        <p>
-          Open to AI/ML engineering, AI product development, and full-stack product work where craft,
-          performance, and useful intelligence matter.
-        </p>
+    <section className="section-shell content-section" id="contact">
+      <SectionHeader title="Contact" />
+      <div className="contact-content">
+        <p>I’m looking for software engineering roles where I can work on web applications, backend systems, or applied machine learning.</p>
         <div className="contact-actions">
-          <MagneticButton href={`mailto:${profile.email}`} icon={Mail}>
-            Email
-          </MagneticButton>
-          <MagneticButton href={profile.linkedin} icon={Linkedin} variant="ghost">
-            LinkedIn
-          </MagneticButton>
-          <MagneticButton href={profile.github} icon={Github} variant="ghost">
-            GitHub
-          </MagneticButton>
+          <ActionLink href={`mailto:${profile.email}`} icon={Mail}>Email</ActionLink>
+          <ActionLink href={profile.linkedin} icon={Linkedin} variant="secondary">LinkedIn</ActionLink>
+          <ActionLink href={profile.github} icon={Github} variant="secondary">GitHub</ActionLink>
         </div>
-      </GlassCard>
+      </div>
     </section>
   );
 }

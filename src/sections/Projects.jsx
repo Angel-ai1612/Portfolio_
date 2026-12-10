@@ -1,137 +1,103 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ExternalLink, Github, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronRight, ExternalLink, Github, X } from "lucide-react";
 import { projects } from "../data/portfolio";
-import { AmbientVideo } from "../components/AmbientVideo";
-import { GlassCard } from "../components/GlassCard";
+import { ActionLink } from "../components/ActionLink";
 import { SectionHeader } from "../components/SectionHeader";
-import { MagneticButton } from "../components/MagneticButton";
+
+function ProjectMeta({ project }) {
+  return (
+    <>
+      {project.status && <p className="project-status">{project.status}</p>}
+      <ul className="tech-list" aria-label="Technologies">
+        {project.tech.map((tech) => <li key={tech}>{tech}</li>)}
+      </ul>
+    </>
+  );
+}
+
+function ProjectLinks({ project }) {
+  return (
+    <div className="project-actions">
+      <ActionLink href={project.github} icon={Github} variant="secondary">Code</ActionLink>
+      {project.live && <ActionLink href={project.live} icon={ExternalLink} variant="secondary">Live</ActionLink>}
+    </div>
+  );
+}
 
 export function Projects() {
   const [activeProject, setActiveProject] = useState(null);
+  const dialog = useRef(null);
+  const trigger = useRef(null);
+
+  useEffect(() => {
+    if (activeProject && !dialog.current.open) dialog.current.showModal();
+  }, [activeProject]);
+
+  function openProject(project, event) {
+    trigger.current = event.currentTarget;
+    setActiveProject(project);
+  }
+
+  function handleClose() {
+    setActiveProject(null);
+    trigger.current?.focus({ preventScroll: true });
+  }
 
   return (
-    <section className="section-shell projects-section" id="projects">
-      <AmbientVideo variant="projects" className="projects-video" />
-      <SectionHeader
-        eyebrow="Selected work"
-        title="AI-forward projects with practical product constraints."
-        body="Hover for motion, click a card for a glass-expanded project view."
-      />
-      <div className="projects-grid">
+    <section className="section-shell content-section" id="projects">
+      <SectionHeader title="Projects" />
+      <div className="project-list">
         {projects.map((project, index) => (
-          <GlassCard
+          <article
+            className="project-entry"
+            id={index === 0 ? "project-reguscan" : undefined}
             key={project.name}
-            className="project-card"
-            delay={index * 0.08}
-            layoutId={`project-card-${project.name}`}
-            role="button"
-            tabIndex={0}
-            onClick={() => setActiveProject(project)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") setActiveProject(project);
-            }}
           >
-            <motion.div className={`project-preview bg-gradient-to-br ${project.gradient}`} layoutId={`project-preview-${project.name}`}>
-              <div className="project-motion-loop" />
-              <div className="preview-window">
-                <span />
-                <span />
-                <span />
-              </div>
-              <strong>{project.signal}</strong>
-            </motion.div>
-            <div className="project-body">
-              <h3>{project.name}</h3>
-              {project.status ? <p className="project-status">{project.status}</p> : null}
-              <p>{project.summary}</p>
-              <div className="tech-cloud">
-                {project.tech.map((tech, techIndex) => (
-                  <motion.span
-                    key={tech}
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ type: "spring", stiffness: 240, damping: 18, delay: techIndex * 0.045 }}
-                  >
-                    {tech}
-                  </motion.span>
-                ))}
-              </div>
-              <div className="project-actions" onClick={(event) => event.stopPropagation()}>
-                <MagneticButton href={project.github} icon={Github} variant="ghost">
-                  Code
-                </MagneticButton>
-                {project.live ? (
-                  <MagneticButton href={project.live} icon={ExternalLink} variant="primary">
-                    Live
-                  </MagneticButton>
-                ) : null}
-              </div>
+            <div className="project-heading">
+              <h3>
+                <button className="project-open" type="button" onClick={(event) => openProject(project, event)} aria-haspopup="dialog">
+                  {project.name}
+                  <ChevronRight aria-hidden="true" />
+                </button>
+              </h3>
+              <p className="project-signal">{project.signal}</p>
             </div>
-          </GlassCard>
+            <div className="project-body">
+              <p>{project.summary}</p>
+              <ProjectMeta project={project} />
+              <ProjectLinks project={project} />
+            </div>
+          </article>
         ))}
       </div>
-      <AnimatePresence>
-        {activeProject ? (
-          <motion.div
-            className="project-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setActiveProject(null)}
-          >
-            <motion.article
-              className="project-modal glass-card"
-              layoutId={`project-card-${activeProject.name}`}
-              onClick={(event) => event.stopPropagation()}
-            >
-              <button className="modal-close" type="button" onClick={() => setActiveProject(null)} aria-label="Close project details">
-                <X size={20} />
-              </button>
-              <motion.div
-                className={`project-preview modal-preview bg-gradient-to-br ${activeProject.gradient}`}
-                layoutId={`project-preview-${activeProject.name}`}
-              >
-                <div className="project-motion-loop" />
-                <strong>{activeProject.signal}</strong>
-              </motion.div>
-              <h3>{activeProject.name}</h3>
-              <p>{activeProject.summary}</p>
-              {activeProject.status ? <p className="project-status">{activeProject.status}</p> : null}
-              {activeProject.highlights ? (
-                <ul className="project-highlights">
-                  {activeProject.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-              ) : null}
-              <div className="tech-cloud">
-                {activeProject.tech.map((tech, techIndex) => (
-                  <motion.span
-                    key={tech}
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ type: "spring", stiffness: 260, damping: 18, delay: techIndex * 0.055 }}
-                  >
-                    {tech}
-                  </motion.span>
-                ))}
-              </div>
-              <div className="project-actions">
-                <MagneticButton href={activeProject.github} icon={Github} variant="ghost">
-                  Code
-                </MagneticButton>
-                {activeProject.live ? (
-                  <MagneticButton href={activeProject.live} icon={ExternalLink} variant="primary">
-                    Live
-                  </MagneticButton>
-                ) : null}
-              </div>
-            </motion.article>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+
+      <dialog
+        ref={dialog}
+        className="project-dialog"
+        aria-labelledby="project-dialog-title"
+        onClose={handleClose}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        {activeProject && (
+          <article className="project-dialog-content">
+            <button type="button" className="modal-close icon-link" aria-label="Close project details" onClick={() => dialog.current.close()}>
+              <X aria-hidden="true" />
+            </button>
+            <p className="project-signal">{activeProject.signal}</p>
+            <h3 id="project-dialog-title">{activeProject.name}</h3>
+            <p>{activeProject.summary}</p>
+            {activeProject.highlights && (
+              <ul className="project-highlights">
+                {activeProject.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+              </ul>
+            )}
+            <ProjectMeta project={activeProject} />
+            <ProjectLinks project={activeProject} />
+          </article>
+        )}
+      </dialog>
     </section>
   );
 }
