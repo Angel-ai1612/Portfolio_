@@ -4,6 +4,12 @@ A software engineering portfolio featuring web applications, backend APIs, and a
 
 Project entries include descriptions, technologies, source repositories, and live demos when available. Portfolio content and links are stored in `src/data/portfolio.js`.
 
+## Install from the lockfile
+
+For a fresh checkout or a reproducible dependency install, run `npm ci` from the repository root. It uses the committed `package-lock.json` and reports a mismatch if the manifest and lockfile disagree. Review dependency changes to both files together.
+
+The development and preview scripts bind to `127.0.0.1`. Open the local URL printed by Vite on the same computer. If the default port is occupied, Vite may choose another port, so use the printed URL rather than assuming one.
+
 ## Run Locally
 
 ```bash
